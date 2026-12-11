@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+ GUIA RÁPIDO — ML SOLUÇÕES
+ Procure por "[IMAGEM]" para achar todos os lugares onde entram fotos.
+ Procure por "[EDITAR]" para achar textos e dados que você deve confirmar.
+
+ Pasta sugerida (ao lado deste arquivo):  imagens/
+   imagens/hero.jpg          -> foto principal do topo (1600x900, JPG)
+   imagens/sobre.jpg         -> foto da equipe ou de uma obra (1000x800)
+   imagens/aquecedor-gas.jpg -> produto 1 (800x600, fundo limpo)
+   imagens/aquecedor-passagem.jpg -> produto 2
+   imagens/aquecedor-solar.jpg    -> produto 3
+   imagens/boiler.jpg        -> produto 4
+ Dica: use JPG ou WebP com menos de 300 KB cada, para o site carregar rápido.
+=====================================================================
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ML Soluções | Aquecedores, hidráulica, obras e reformas</title>
+<meta name="description" content="Instalação e manutenção de aquecedores, sistemas de aquecimento, hidráulica, área civil e serviços em geral. Solicite um orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#061633">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="ML Soluções | Aquecedores, hidráulica, obras e reformas"><meta property="og:description" content="Instalação e manutenção de aquecedores, hidráulica, área civil e serviços em geral. Peça seu orçamento pelo WhatsApp.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"ML Soluções","telephone":"+5515996565249","email":"mlsolucoesconstrutiva21@gmail.com","description":"Instalação e manutenção de aquecedores, sistemas de aquecimento, hidráulica, área civil e manutenção em geral."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#061633;--navy2:#0b2250;--line:#1c3a73;--or:#ff7a1a;--or2:#e5620a;--tx:#f2f5fb;--mut:#aab8d2;--r:2px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--navy);color:var(--tx);font:400 17px/1.6 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,'IBM Plex Sans',sans-serif;line-height:1.12;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:2px;font-weight:600;border:2px solid transparent;cursor:pointer;font-size:16px;transition:transform .2s,background .2s}
+.btn.p{background:var(--or);color:#1a0d00}.btn.p:hover{background:var(--or2);transform:translateY(-2px)}
+.btn.g{border-color:var(--line);color:var(--tx)}.btn.g:hover{border-color:var(--or)}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(6,22,51,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{font:800 22px Archivo,sans-serif;letter-spacing:-.5px}.logo b{color:var(--or)}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;position:relative}
+nav a{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:0;font-size:15px;color:var(--mut);transition:color .2s,background .3s}
+nav a svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav a.on svg,nav a:hover svg{color:var(--or)}
+nav a:hover,nav a.on{color:#fff;background:var(--navy2);box-shadow:inset 0 -2px 0 var(--or)}
+.burger{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:2px;width:46px;height:46px;cursor:pointer}
+.hero{position:relative;overflow:hidden;padding:76px 0 64px;background:linear-gradient(115deg,rgba(6,22,51,.95) 45%,rgba(11,34,80,.8)),var(--hero-img,linear-gradient(#0b2250,#0b2250));background-size:cover;background-position:center}
+/* [IMAGEM] FOTO DO TOPO (hero): para ativar, descomente a linha abaixo e ajuste o caminho.
+   :root{--hero-img:url("imagens/hero.jpg")} */
+.hero::after{content:"";position:absolute;right:-8%;top:-20%;width:46%;height:150%;background:var(--or);transform:skewX(-14deg);opacity:.9;clip-path:polygon(0 0,100% 0,100% 100%,78% 100%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,64px);font-weight:800;letter-spacing:-1.5px}
+.hero h1 span{display:block;color:var(--or)}
+.hero p{max-width:50ch;color:var(--mut);font-size:19px;margin:22px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.shower{justify-self:end;width:min(300px,100%);aspect-ratio:1;border-radius:2px;background:linear-gradient(160deg,#0f2d66,var(--navy2) 75%);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.shower svg{width:62%;height:62%;stroke:#ffd9b8}
+.drops line{stroke:var(--or);stroke-width:2.5;stroke-linecap:round;animation:fall 1.8s linear infinite}
+.drops line:nth-child(2n){animation-delay:.6s}.drops line:nth-child(3n){animation-delay:1.1s}
+@keyframes fall{0%{opacity:0;transform:translateY(-10px)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+section{padding:84px 0}
+.head{max-width:620px;margin-bottom:40px}.head h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}.head p{color:var(--mut);margin:14px 0 0}
+.svc{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{background:var(--navy2);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--or)}
+.card{border-left:3px solid var(--or)}
+.card svg.i{color:var(--or);margin-bottom:14px}
+.card h3{font-size:19px;margin-bottom:8px}.card p{color:var(--mut);font-size:15px;margin:0 0 14px}
+.card a.m{color:var(--or);font-weight:600;font-size:15px}
+.svc .card:nth-child(1){grid-column:span 3;background:linear-gradient(135deg,#17294d,var(--navy2))}
+.svc .card:nth-child(2){grid-column:span 3}
+.svc .card:nth-child(n+3){grid-column:span 2}
+.prod{background:var(--navy2);border-block:1px solid var(--line)}
+.car{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.pc{flex:0 0 min(280px,78%);scroll-snap-align:start;background:var(--navy);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.ph{aspect-ratio:4/3;border-radius:2px;background:repeating-linear-gradient(135deg,#0d2658 0 12px,#0b2250 12px 24px);display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center;padding:10px}
+.pc h3{font-size:18px}.pc p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.pc .btn{justify-content:center;padding:11px 16px;font-size:15px}
+.ctl{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.arr{display:flex;gap:10px}.arr button{width:46px;height:46px;border-radius:2px;border:1px solid var(--line);background:var(--navy);color:#fff;cursor:pointer;font-size:20px}
+.arr button:hover{border-color:var(--or);color:var(--or)}
+.dots{display:flex;gap:8px}.dots i{width:16px;height:4px;border-radius:0;background:var(--line);transition:.3s}.dots i.on{background:var(--or);width:36px}
+.contact .box{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+form{display:grid;gap:14px}
+label{font-size:14px;color:var(--mut);display:grid;gap:6px}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:2px;border:1px solid var(--line);background:var(--navy2);color:#fff;font:inherit}
+input:invalid:not(:placeholder-shown){border-color:#ff5d5d}
+.note{font-size:13px;color:var(--mut)}
+.err{color:#ff8a8a;font-size:14px;min-height:1em}
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.about .ph{aspect-ratio:5/4;border-radius:var(--r)}
+.facts{display:grid;gap:12px;margin:26px 0 0;padding:0 0 0 20px;border-left:3px solid var(--or);list-style:none}
+.dif{display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid var(--line);margin-top:48px}
+.dif div{padding:26px 18px;border-right:1px solid var(--line)}.dif div:last-child{border:0}
+.dif h3{font-size:17px;margin-bottom:6px;color:var(--or)}.dif p{margin:0;color:var(--mut);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);counter-reset:s;margin:0;padding:0}
+.steps li{list-style:none;position:relative;padding:54px 16px 0 0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:2px;background:var(--or);color:#1a0d00;font:700 17px Archivo,sans-serif;display:grid;place-items:center}
+.steps li::after{content:"";position:absolute;top:19px;left:50px;right:10px;height:2px;background:var(--line)}.steps li:last-child::after{display:none}
+.steps h3{font-size:17px;margin-bottom:6px}.steps p{margin:0;color:var(--mut);font-size:15px}
+.dep{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dep .card{border-style:dashed}.dep q{display:block;color:var(--mut);font-size:15px;quotes:none;margin-bottom:14px}.dep b{font-size:14px}
+.faqbox{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+.qb{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:#fff;font:600 17px 'IBM Plex Sans',sans-serif;padding:20px 4px;display:flex;justify-content:space-between;gap:16px;cursor:pointer}
+.qb::after{content:"+";color:var(--or);font-size:24px;line-height:1;transition:transform .3s}.qb[aria-expanded=true]::after{transform:rotate(45deg)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.ans.o{grid-template-rows:1fr}
+.ans>div{overflow:hidden;color:var(--mut)}.ans p{margin:0;padding:14px 4px 6px}
+@media(max-width:860px){.about,.faqbox,.dif,.dep{grid-template-columns:1fr}.dif div{border-right:0;border-bottom:1px solid var(--line)}.steps{grid-template-columns:1fr;gap:26px}.steps li{padding:0 0 0 56px;min-height:40px}.steps li::after{display:none}}
+.ph.art{padding:0;background:linear-gradient(160deg,#0f2d66,#0b2250)}.ph.art svg{width:100%;height:100%}
+.pi{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--navy2)}
+.about img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--r)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--or);color:#1a0d00;padding:10px 16px;border-radius:10px;font-weight:600}.skip:focus{top:12px}
+.ft{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px;color:var(--tx)}.ft li::before{content:"✓ ";color:var(--or)}
+.fg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}.fg h3{font-size:15px;color:var(--tx);margin-bottom:10px}.fg a{display:block;padding:3px 0}.fg a:hover{color:var(--or)}.fg .logo{font-size:20px;margin-bottom:10px}
+/* ETAPA 5: entrada do topo (uma sequência só) e revelação dos cards de serviço ao rolar */
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.hero .wrap>div:first-child>*{animation:in .7s both}.hero .wrap>div:first-child>:nth-child(2){animation-delay:.12s}.hero .wrap>div:first-child>:nth-child(3){animation-delay:.24s}
+.rv{opacity:0;transform:translateY(14px)}
+.rv.in{opacity:1;transform:none;transition:opacity .5s var(--d,0ms),transform .5s var(--d,0ms)}
+/* Depoimentos no celular: vira carrossel horizontal com encaixe */
+@media(max-width:860px){.dep{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.dep .card{flex:0 0 82%;scroll-snap-align:start}}
+/* ETAPA 7: carrossel grande no topo (slide 1 = hero, slide 2 = vídeo, slide 3 = obras e reformas) */
+.hc{position:relative}
+.ht{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}.ht::-webkit-scrollbar{display:none}
+.ht>*{flex:0 0 100%;scroll-snap-align:start;min-height:min(88vh,660px);padding-bottom:104px!important}
+.slide{position:relative;overflow:hidden;padding:76px 0 64px;background:linear-gradient(115deg,rgba(6,22,51,.95) 45%,rgba(11,34,80,.8)),#0b2250}
+.slide .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;z-index:1}
+.slide h2{font-size:clamp(30px,4.4vw,52px);font-weight:800;letter-spacing:-1px}.slide p{color:var(--mut);font-size:19px;max-width:46ch;margin:18px 0 28px}
+.vid{aspect-ratio:16/9;background:linear-gradient(160deg,#0f2d66,#0b2250);border:1px solid var(--line);display:grid;place-items:center;align-content:center;gap:10px;color:var(--mut);font-size:14px;overflow:hidden}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.s3::after{content:'';position:absolute;right:-6%;top:-20%;width:34%;height:150%;background:var(--or);transform:skewX(-14deg);opacity:.9}
+.s3 .wrap{grid-template-columns:1fr}
+.hct{position:absolute;left:0;right:0;bottom:22px;z-index:5;pointer-events:none}
+.hct .wrap{display:flex;justify-content:space-between;align-items:center}.hct .dots,.hct .arr{pointer-events:auto}
+@media(max-width:860px){.slide .wrap{grid-template-columns:1fr}.s3::after{width:24%;opacity:.5}}
+/* ETAPA 8: identidade de projeto técnico (papel + planta + cobre), serviços em lista editorial, menos efeitos */
+:root{--paper:#ece7dc;--cu:#c9733a;--g:linear-gradient(rgba(130,170,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(130,170,255,.07) 1px,transparent 1px)}
+main,.prod{background-image:var(--g);background-size:32px 32px}
+.lt{--tx:#0a1f44;--mut:#3d4b66;--line:#b9b2a2;color:var(--tx);background-color:var(--paper);background-image:linear-gradient(rgba(10,31,68,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(10,31,68,.08) 1px,transparent 1px);background-size:32px 32px;border-block:0}
+.lt .qb{color:var(--tx)}
+.head::before{display:block;font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.12em;color:var(--cu);border-top:1px solid currentColor;padding-top:10px;margin-bottom:14px;max-width:360px}
+#servicos .head::before{content:'PRANCHA 02 · SERVIÇOS · ESC. 1:1';color:#b4561a}
+#produtos .head::before{content:'PRANCHA 03 · EQUIPAMENTOS'}
+#etapas .head::before{content:'PRANCHA 05 · ESQUEMA DE ATENDIMENTO'}
+.svc{display:block;border-top:2px solid var(--tx)}
+.svc .card:nth-child(n){display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:24px;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:26px 0;grid-column:auto;transform:none}
+.svc .card:hover{background:rgba(10,31,68,.05)}
+.svc .card h3{font-size:clamp(20px,2.4vw,28px);margin:0}.svc .card p{margin:0;font-size:16px}.svc .card svg.i{margin:0;color:#b4561a}.svc .card a.m{color:#b4561a;white-space:nowrap}
+.rv,.rv.in{opacity:1;transform:none;transition:none}
+.steps li::before{border-radius:0;background:var(--navy);border:3px solid var(--cu);color:#fff}.steps li::after{height:6px;top:17px;background:var(--cu)}
+.ajuda{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.sinais{list-style:none;margin:20px 0 0;padding:0}.sinais li{padding:14px 0 14px 22px;border-bottom:1px solid var(--line);position:relative;color:var(--mut)}.sinais li::before{content:'';position:absolute;left:0;top:25px;width:10px;height:3px;background:var(--cu)}
+.gas{border-left:4px solid var(--or);padding:12px 16px;background:rgba(255,122,26,.1);margin-top:18px;font-size:15px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.ajuda,.ba{grid-template-columns:1fr}.svc .card:nth-child(n){grid-template-columns:36px 1fr;gap:10px 16px}.svc .card p,.svc .card a.m{grid-column:2}}
+/* Janela de atendentes do botão flutuante */
+.wa{border:0;cursor:pointer}
+.wp{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:31;width:min(340px,calc(100vw - 36px));background:var(--navy2);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5)}.wp[hidden]{display:none}
+.wh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--or);color:#1a0d00;font:700 16px Archivo,sans-serif}
+.wh button{background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:#1a0d00}
+.wi{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.wi:hover{background:rgba(255,255,255,.05)}
+.wi b{display:block;font-size:15px}.wi small{color:var(--mut);font-size:13px}
+.av{width:42px;height:42px;flex:none;background:var(--navy);border:1px solid var(--line);display:grid;place-items:center;font:700 16px Archivo,sans-serif;color:var(--or)}
+.wp .note{padding:12px 16px;margin:0}
+.cp{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:860px){.fg{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:44px 0 30px;color:var(--mut);font-size:14px}
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:2px;background:var(--or);color:#1a0d00;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.wa:hover{background:var(--or2)}
+@media(max-width:860px){
+.hero .wrap,.contact .box{grid-template-columns:1fr}.shower{display:none}.hero::after{width:30%;opacity:.5}
+.svc{grid-template-columns:1fr}.svc .card:nth-child(n){grid-column:auto}
+.burger{display:block}.cta-h{display:none}
+nav ul{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;background:var(--navy);padding:14px 22px 22px;border-bottom:1px solid var(--line)}
+nav.open ul{display:flex}nav a{padding:14px}
+section{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<!-- ===== CABEÇALHO / MENU. Para trocar o logo por imagem: substitua o texto dentro de <a class="logo"> por <img src="imagens/logo.png" alt="ML Soluções" height="40"> [IMAGEM] ===== -->
+<header><div class="wrap nav">
+<a class="logo" href="#inicio" aria-label="ML Soluções, início">ML <b>Soluções</b></a>
+<nav id="nav" aria-label="Principal"><ul>
+<li><a href="#inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg>Início</a></li><li><a href="#servicos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 4 4l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-1-1z"/></svg>Serviços</a></li><li><a href="#produtos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>Produtos</a></li><li><a href="#sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>Sobre</a></li><li><a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>FAQ</a></li><li><a href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 14l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 6a1 1 0 0 1 1-1z"/></svg>Contato</a></li></ul></nav>
+<a class="btn p cta-h" href="#" data-wa="Olá! Gostaria de solicitar um orçamento.">Solicite um orçamento</a>
+<button class="burger" id="bg" aria-label="Abrir menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<main id="main">
+<div class='hc'><div class='ht' id='ht'>
+<!-- ===== TOPO (HERO). [IMAGEM] A foto de fundo é ativada no CSS (procure por --hero-img). [EDITAR] Título e texto abaixo. ===== -->
+<section class="hero" id="inicio" style="padding-top:76px">
+<div class="wrap"><div>
+<h1>Chuveiro frio? <span>Chame quem resolve.</span></h1>
+<p>Instalação e manutenção de aquecedores e sistemas de aquecimento, hidráulica, obras e reformas, com atendimento personalizado.</p>
+<div class="cta"><a class="btn p" href="#" data-wa="Olá! Gostaria de solicitar um orçamento."><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.2 18.7L4 20z"/></svg>Solicite um orçamento</a>
+<a class="btn g" href="#servicos">Conheça os serviços</a></div></div>
+<!-- Ilustração provisória do chuveiro. Quando tiver a foto do hero, pode apagar este bloco <div class="shower"> inteiro. -->
+<div class="shower" aria-hidden="true"><svg viewBox="0 0 100 100" class="i"><path d="M22 28a28 14 0 0 1 56 0z" fill="#2c4575"/><path d="M78 28l12-10"/><g class="drops"><line x1="30" y1="40" x2="30" y2="52"/><line x1="40" y1="40" x2="40" y2="58"/><line x1="50" y1="40" x2="50" y2="54"/><line x1="60" y1="40" x2="60" y2="60"/><line x1="70" y1="40" x2="70" y2="50"/><line x1="35" y1="64" x2="35" y2="76"/><line x1="55" y1="66" x2="55" y2="82"/><line x1="65" y1="68" x2="65" y2="78"/></g></svg></div>
+</div></section>
+
+<!-- ===== SLIDE 2: VÍDEO. [VIDEO] Para ativar, preencha const VIDEO no JavaScript (procure por "const VIDEO"). O espaço abaixo (id=vd) é substituído pelo player. ===== -->
+<div class='slide'><div class='wrap'><div><h2>Veja como trabalhamos</h2><p>Um vídeo curto para conhecer a ML Soluções e os serviços que oferecemos.</p><a class='btn p' href='#' data-wa='Olá! Vi o vídeo e gostaria de solicitar um orçamento.'>Solicite um orçamento</a></div>
+<div class='vid' id='vd'><svg class='i' viewBox='0 0 24 24' aria-hidden='true' style='width:64px;height:64px;color:var(--or)'><circle cx='12' cy='12' r='10'/><path d='M10 8.5l6 3.5-6 3.5z'/></svg><span>Vídeo curto (a enviar)</span></div></div></div>
+<!-- ===== SLIDE 3: OBRAS E REFORMAS. [EDITAR] texto. ===== -->
+<div class='slide s3'><div class='wrap'><div><h2>Além do aquecimento: obras e reformas</h2><p>Hidráulica, área civil e manutenção em geral com a mesma equipe, em um único atendimento.</p><a class='btn p' href='#servicos'>Ver serviços</a></div></div></div>
+</div>
+<div class='hct'><div class='wrap'><div class='dots' id='hd'></div><div class='arr'><button id='hp' aria-label='Slide anterior'>&#8592;</button><button id='hn' aria-label='Próximo slide'>&#8594;</button></div></div></div>
+</div>
+<!-- ===== SERVIÇOS. [EDITAR] Textos de cada card. Não precisa de imagem (usa ícones). ===== -->
+<section id="servicos" class="lt"><div class="wrap">
+<div class="head"><h2>Cinco frentes de atuação, um só atendimento</h2><p>De um aquecedor que não esquenta a uma reforma completa: você fala com uma única equipe.</p></div>
+<div class="svc">
+<article class="card"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg><h3>Manutenção em aquecedores</h3><p>Revisão, reparo e instalação de aquecedores a gás, de passagem e solares.</p><a class="m" href="#" data-wa="Olá! Quero saber mais sobre manutenção em aquecedores.">Saber mais</a></article>
+<article class="card"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><h3>Manutenção em sistemas de aquecimento</h3><p>Verificação e ajustes em sistemas completos de aquecimento de água.</p><a class="m" href="#" data-wa="Olá! Quero saber mais sobre manutenção em sistemas de aquecimento.">Saber mais</a></article>
+<article class="card"><svg class="i" viewBox="0 0 24 24"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 8V5"/></svg><h3>Manutenção em área civil</h3><p>Obras, reformas e reparos nas estruturas e acabamentos.</p><a class="m" href="#" data-wa="Olá! Quero saber mais sobre manutenção em área civil.">Saber mais</a></article>
+<article class="card"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h8a3 3 0 0 1 3 3v1M9 7V4M12 14c0 2-2 3-2 5a2 2 0 0 0 4 0c0-2-2-3-2-5z"/></svg><h3>Manutenção em hidráulica</h3><p>Vazamentos, tubulações, registros e instalações hidráulicas.</p><a class="m" href="#" data-wa="Olá! Quero saber mais sobre manutenção em hidráulica.">Saber mais</a></article>
+<article class="card"><svg class="i" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 4 4l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-1-1z"/></svg><h3>Manutenção em geral</h3><p>Pequenos reparos e serviços técnicos para casa e empresa.</p><a class="m" href="#" data-wa="Olá! Quero saber mais sobre manutenção em geral.">Saber mais</a></article>
+</div></div></section>
+
+<!-- ===== PRODUTOS (carrossel). Os cards são criados pelo JavaScript no fim do arquivo: procure por "const P=" e "const IMG=". [IMAGEM] ===== -->
+<section class="prod" id="produtos"><div class="wrap">
+<div class="head"><h2>Catálogo de aquecedores</h2><p>Conheça os equipamentos e peça informações direto pelo WhatsApp. Fotos e descrições são provisórias.</p></div>
+<div class="car"><div class="track" id="tr" tabindex="0" aria-label="Carrossel de produtos"></div>
+<div class="ctl"><div class="dots" id="dt"></div><div class="arr"><button id="pv" aria-label="Produto anterior">&#8592;</button><button id="nx" aria-label="Próximo produto">&#8594;</button></div></div></div>
+</div></section>
+
+<!-- ===== SOBRE + DIFERENCIAIS. [EDITAR] textos. ===== -->
+<section id="sobre"><div class="wrap about">
+<!-- [IMAGEM] FOTO DO SOBRE: apague a linha <div class="ph"> abaixo e coloque no lugar:
+     <img src="imagens/sobre.jpg" alt="Equipe da ML Soluções em atendimento" loading="lazy" width="1000" height="800"> -->
+<div class="ph art" role="img" aria-label="Ilustração de uma casa moderna com as luzes acesas"><svg viewBox='0 0 500 400' aria-hidden='true'><rect x='0' y='330' width='500' height='70' fill='#0c172f'/><rect x='50' y='192' width='340' height='10' fill='#0c172f'/><rect x='60' y='202' width='320' height='128' fill='#1c3058'/><rect x='140' y='112' width='270' height='10' fill='#0c172f'/><rect x='150' y='122' width='250' height='70' fill='#24396a'/><rect x='170' y='138' width='80' height='42' rx='3' fill='#ffb15c'/><rect x='270' y='138' width='110' height='42' rx='3' fill='#ffb15c'/><rect x='80' y='226' width='100' height='80' rx='3' fill='#ffc27d'/><rect x='205' y='226' width='60' height='104' rx='3' fill='#ff7a1a'/><rect x='290' y='226' width='70' height='80' rx='3' fill='#ffb15c'/><circle cx='440' cy='300' r='34' fill='#143056'/><rect x='436' y='320' width='8' height='30' fill='#0c172f'/><circle cx='36' cy='306' r='26' fill='#143056'/><circle cx='430' cy='60' r='4' fill='#fff' opacity='.7'/><circle cx='80' cy='80' r='3' fill='#fff' opacity='.6'/><circle cx='300' cy='50' r='3' fill='#fff' opacity='.5'/></svg></div>
+<div><h2 style="font-size:clamp(28px,3.6vw,42px)">Da obra ao banho quente, uma equipe só</h2>
+<p style="color:var(--mut);margin:14px 0 0">A ML Soluções reúne experiência em obras e reformas com a instalação e a manutenção de aquecedores e serviços hidráulicos. Você resolve tudo em um único contato.</p>
+<!-- [EDITAR] NÚMEROS VERIFICÁVEIS: se tiver dados reais (anos de atuação, marcas com que trabalha, região), acrescente um <li> aqui. Não publique números não confirmados. -->
+<ul class="facts"><li>Experiência em obras e reformas</li><li>Especialização em aquecimento de água</li><li>Atendimento personalizado para cada caso</li></ul></div>
+</div>
+<div class="wrap"><div class="dif">
+<div><h3>Experiência</h3><p>Atuação em obras, reformas e serviços técnicos.</p></div>
+<div><h3>Atendimento</h3><p>Conversa direta para entender sua necessidade.</p></div>
+<div><h3>Qualidade</h3><p>Cuidado na execução de cada serviço.</p></div>
+<div><h3>Compromisso</h3><p>Acompanhamento do início ao fim.</p></div>
+<div><h3>Variedade</h3><p>Aquecimento, hidráulica e área civil juntos.</p></div>
+</div></div></section>
+
+<!-- ===== ETAPAS DE ATENDIMENTO. [EDITAR] se o processo da empresa for diferente. ===== -->
+<section class="prod" id="etapas"><div class="wrap">
+<div class="head"><h2>Como funciona o atendimento</h2><p>Do primeiro contato à entrega, em cinco passos.</p></div>
+<ol class="steps">
+<li><h3>Contato</h3><p>Você chama pelo WhatsApp.</p></li>
+<li><h3>Entendimento</h3><p>Ouvimos o que você precisa.</p></li>
+<li><h3>Orçamento</h3><p>Avaliação e proposta.</p></li>
+<li><h3>Execução</h3><p>Serviço realizado pela equipe.</p></li>
+<li><h3>Finalização</h3><p>Conferência e suporte pós-serviço.</p></li>
+</ol></div></section>
+
+<!-- ===== SINAIS DE REVISÃO DO AQUECEDOR. [EDITAR] itens da lista. ===== -->
+<section id='ajuda'><div class='wrap ajuda'>
+<div><h2 style='font-size:clamp(26px,3.2vw,38px)'>Sinais de que o aquecedor precisa de revisão</h2><p style='color:var(--mut);margin:12px 0 22px'>Se notar algum destes sinais, é hora de uma avaliação técnica.</p><a class='btn p' href='#' data-wa='Olá! Notei sinais de que meu aquecedor precisa de revisão.'>Pedir avaliação</a></div>
+<div><ul class='sinais' style='margin-top:0'><li>A água demora a esquentar ou varia de temperatura</li><li>A chama está amarelada ou há fuligem no aparelho</li><li>Barulhos estranhos ao acender</li><li>Manchas escuras ao redor do aquecedor</li></ul>
+<div class='gas'><b>Cheiro de gás?</b> Feche o registro, ventile o ambiente, não acione interruptores nem chamas e ligue para o fornecedor de gás ou para a emergência.</div></div>
+</div></section>
+
+<!-- [IMAGEM] ANTES E DEPOIS: troque cada <div class='ph'> por <img src='imagens/antes.jpg' alt='...'> e <img src='imagens/depois.jpg' alt='...'> com fotos REAIS de obras da empresa. -->
+<section id='obras'><div class='wrap'><div class='head'><h2>Obras e reformas: antes e depois</h2><p>Espaço para fotos reais de trabalhos da ML Soluções.</p></div><div class='ba'><div class='ph'>Antes (foto a enviar)</div><div class='ph'>Depois (foto a enviar)</div></div></div></section>
+
+<!-- ===== DEPOIMENTOS. [EDITAR] Troque cada "Depoimento de cliente (a enviar)" e "Nome do cliente" por textos REAIS e autorizados. Para mais um depoimento, copie um bloco <div class="card"> inteiro. [IMAGEM] opcional: foto do cliente, se ele autorizar. ===== -->
+<section id="depoimentos"><div class="wrap">
+<div class="head"><h2>O que dizem os clientes</h2><p>Espaço reservado para avaliações reais. Envie os depoimentos e eles entram aqui.</p></div>
+<div class="dep">
+<div class="card"><q>Depoimento de cliente (a enviar).</q><b>Nome do cliente</b></div>
+<div class="card"><q>Depoimento de cliente (a enviar).</q><b>Nome do cliente</b></div>
+<div class="card"><q>Depoimento de cliente (a enviar).</q><b>Nome do cliente</b></div>
+</div></div></section>
+
+<!-- ===== FAQ. As perguntas e respostas ficam no JavaScript: procure por "const Q=" . ===== -->
+<section class="prod lt" id="faq"><div class="wrap faqbox">
+<div><h2 style="font-size:clamp(28px,3.6vw,42px)">Perguntas frequentes</h2><p style="color:var(--mut);margin:14px 0 0">Não achou sua dúvida? Pergunte pelo WhatsApp.</p></div>
+<div id="fq"></div>
+</div></section>
+
+<!-- ===== CONTATO. [EDITAR] telefone, e-mail e região de atendimento no texto abaixo. O número do WhatsApp é definido no JavaScript (const NUM). ===== -->
+<section class="contact" id="contato"><div class="wrap box">
+<div><h2 style="font-size:clamp(28px,3.6vw,42px)">Fale com a ML Soluções</h2>
+<p style="color:var(--mut);margin:14px 0 26px">Conte o que você precisa. Respondemos pelo WhatsApp para combinar a avaliação e o orçamento.</p>
+<a class="btn p" href="#" data-wa="Olá! Gostaria de solicitar um orçamento.">Chamar no WhatsApp</a>
+<p class="note" style="margin-top:22px">Telefone: (15) 99656-5249<br>E-mail: mlsolucoesconstrutiva21@gmail.com<br>Região de atendimento: a confirmar</p></div>
+<form id="f" novalidate><label>Nome<input id="n" required minlength="3" autocomplete="name" placeholder=" "></label>
+<label>Telefone com DDD<input id="t" required inputmode="tel" autocomplete="tel" placeholder="(15) 90000-0000"></label>
+<label>Serviço<select id="s"><option>Aquecedores</option><option>Sistemas de aquecimento</option><option>Área civil</option><option>Hidráulica</option><option>Manutenção em geral</option></select></label>
+<label>Urgência<select id="u"><option>Sem pressa</option><option>Nesta semana</option><option>Urgente</option></select></label>
+<label>Mensagem<textarea id="m" rows="3"></textarea></label>
+<div class="err" id="er" role="alert"></div>
+<button class="btn p" type="submit">Enviar pelo WhatsApp</button></form>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="fg">
+<div><div class="logo">ML <b>Soluções</b></div><p style="margin:0;max-width:34ch">Aquecedores, hidráulica, obras e reformas em um só atendimento.</p></div>
+<nav aria-label="Rodapé"><h3>Navegação</h3><a href="#servicos">Serviços</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a><a href="#faq">FAQ</a></nav>
+<div><h3>Contato</h3><a href="tel:+5515996565249">(15) 99656-5249</a><a href="mailto:mlsolucoesconstrutiva21@gmail.com">mlsolucoesconstrutiva21@gmail.com</a></div>
+</div><div class="cp">© 2026 ML Soluções. Todos os direitos reservados. Telefone, e-mail, fotos e produtos são provisórios, a confirmar.</div></div></footer>
+<button class="wa" id="wab" aria-expanded="false" aria-controls="wap" aria-label="Falar no WhatsApp"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.2 18.7L4 20z"/></svg></button>
+<div class="wp" id="wap" role="dialog" aria-label="Atendentes disponíveis" hidden><div class="wh">Fale com um atendente<button id="wax" aria-label="Fechar">&times;</button></div><div id="wal"></div><p class="note">Você será levado ao WhatsApp.</p></div>
+
+<script>
+// [EDITAR] NÚMERO DO WHATSAPP: só dígitos, com 55 + DDD + número. Vale para TODOS os botões do site.
+const NUM="5515996565249";
+const wa=t=>"https://wa.me/"+NUM+"?text="+encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+// [EDITAR] PRODUTOS: cada item = ["Nome","Descrição", ["característica 1","característica 2"] (opcional)].
+// Para adicionar um produto: acrescente uma linha aqui e um caminho de foto em IMG, na mesma posição.
+// [IMAGEM] FOTOS DOS PRODUTOS, na mesma ordem da lista P. Deixe "" para mostrar o espaço reservado.
+// Exemplo: const IMG=["imagens/aquecedor-gas.jpg","imagens/aquecedor-passagem.jpg","imagens/aquecedor-solar.jpg","imagens/boiler.jpg"];
+// ETAPA 6: ilustrações provisórias dos produtos (desenhadas em SVG, não são fotos). Usadas enquanto IMG estiver vazio; mesma ordem de P.
+const S=b=>`<svg viewBox='0 0 400 300' aria-hidden='true'><ellipse cx='200' cy='268' rx='95' ry='10' fill='#000' opacity='.3'/>${b}</svg>`;
+const ART=[
+S(`<rect x='145' y='40' width='110' height='215' rx='22' fill='#e9eef6'/><rect x='145' y='40' width='38' height='215' rx='19' fill='#fff' opacity='.5'/><path d='M200 70c8 14 22 20 22 38a22 22 0 0 1-44 0c0-8 5-14 9-18 1 8 5 12 9 12-1-12-4-20 4-32z' fill='#ff7a1a'/><circle cx='200' cy='175' r='16' fill='#223457' stroke='#ff7a1a' stroke-width='4'/><rect x='170' y='212' width='60' height='8' rx='4' fill='#c5cfdf'/><rect x='165' y='255' width='12' height='22' fill='#8d9bb5'/><rect x='223' y='255' width='12' height='22' fill='#8d9bb5'/>`),
+S(`<rect x='170' y='16' width='60' height='16' rx='4' fill='#aab6cc'/><rect x='140' y='30' width='120' height='225' rx='12' fill='#f3f5f9'/><rect x='156' y='60' width='88' height='46' rx='6' fill='#16264a'/><text x='200' y='92' font-size='22' text-anchor='middle' fill='#ff7a1a' font-family='Archivo,sans-serif' font-weight='700'>38°</text><circle cx='175' cy='150' r='14' fill='#cfd7e6'/><circle cx='225' cy='150' r='14' fill='#cfd7e6'/><rect x='156' y='195' width='88' height='6' rx='3' fill='#d6dce9'/><rect x='160' y='255' width='10' height='22' fill='#8d9bb5'/><rect x='195' y='255' width='10' height='22' fill='#8d9bb5'/><rect x='230' y='255' width='10' height='22' fill='#8d9bb5'/>`),
+S(`<circle cx='335' cy='42' r='18' fill='#ff7a1a'/><path d='M150 205L135 262M270 205L285 262' stroke='#8d9bb5' stroke-width='8'/><polygon points='95,205 140,75 335,75 290,205' fill='#1f45a0' stroke='#9db6e8' stroke-width='3'/><path d='M125 118H320M110 162H305M205 75L160 205M270 75L225 205' stroke='#9db6e8' stroke-width='2'/>`),
+S(`<defs><linearGradient id='sv' x1='0' x2='1'><stop offset='0' stop-color='#8d9bb5'/><stop offset='.4' stop-color='#f1f4f9'/><stop offset='1' stop-color='#9aa8c2'/></linearGradient></defs><rect x='180' y='22' width='14' height='26' fill='#8d9bb5'/><rect x='208' y='22' width='14' height='26' fill='#8d9bb5'/><rect x='135' y='45' width='130' height='210' rx='26' fill='url(#sv)'/><rect x='170' y='110' width='60' height='30' rx='5' fill='#16264a'/><circle cx='200' cy='190' r='12' fill='#ff7a1a'/>`)];
+const IMG=["","","",""];
+const P=[["Aquecedor a gás","Aquecimento de água para residências e comércios."],["Aquecedor de passagem","Água quente sob demanda, sem reservatório."],["Aquecedor solar","Aproveita a energia do sol para aquecer a água."],["Boiler","Reservatório para armazenar água aquecida."]];
+const tr=document.getElementById("tr"),dt=document.getElementById("dt");
+P.forEach((p,i)=>{tr.insertAdjacentHTML("beforeend",`<article class="pc">${IMG[i]?`<img class="pi" src="${IMG[i]}" alt="${p[0]}" loading="lazy" width="400" height="300">`:`<div class="ph art" role="img" aria-label="Ilustração: ${p[0]}">${ART[i]||"Foto do equipamento (a enviar)"}</div>`}<h3>${p[0]}</h3><p>${p[1]}</p>${p[2]?`<ul class="ft">${p[2].map(x=>`<li>${x}</li>`).join("")}</ul>`:""}<a class="btn g" target="_blank" rel="noopener" href="${wa("Olá! Quero informações sobre: "+p[0])}">Pedir informações</a></article>`);dt.insertAdjacentHTML("beforeend","<i></i>")});
+const step=()=>tr.firstElementChild.offsetWidth+18;
+document.getElementById("nx").onclick=()=>tr.scrollBy({left:step()});
+document.getElementById("pv").onclick=()=>tr.scrollBy({left:-step()});
+const mark=()=>{const k=Math.min(P.length-1,Math.round(tr.scrollLeft/step()));[...dt.children].forEach((d,i)=>d.classList.toggle("on",i==k))};
+tr.addEventListener("scroll",mark);mark();
+// [EDITAR] FAQ: cada item = ["Pergunta","Resposta"]. Confirme região, prazo e garantia antes de publicar.
+const Q=[["Quais regiões vocês atendem?","A região de atendimento será confirmada aqui. Pergunte pelo WhatsApp se atendemos no seu endereço."],["Qual o prazo para atendimento?","O prazo depende do serviço e da agenda. Informamos na avaliação, antes de você aprovar o orçamento."],["Como solicitar um orçamento?","Chame pelo WhatsApp ou preencha o formulário de contato. Descrevemos o serviço, avaliamos e enviamos a proposta."],["Vocês oferecem garantia?","As condições de garantia variam conforme o serviço e são combinadas no orçamento."],["Vocês fazem só aquecedores?","Não. Também atuamos com hidráulica, área civil, obras, reformas e manutenção em geral."]];
+const fq=document.getElementById("fq");
+Q.forEach((q,i)=>fq.insertAdjacentHTML("beforeend",`<button class="qb" aria-expanded="false" aria-controls="a${i}">${q[0]}</button><div class="ans" id="a${i}"><div><p>${q[1]}</p></div></div>`));
+fq.addEventListener("click",e=>{const b=e.target.closest(".qb");if(!b)return;const o=b.getAttribute("aria-expanded")!="true";b.setAttribute("aria-expanded",o);b.nextElementSibling.classList.toggle("o",o)});
+// ETAPA 5: cards de serviço aparecem em sequência ao entrar na tela. Depois da animação, a classe é removida (volta ao normal).
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const c=e.target;rv.unobserve(c);c.style.setProperty("--d",(c.dataset.i*90)+"ms");c.classList.add("in");setTimeout(()=>{c.classList.remove("rv","in");c.style.removeProperty("--d")},1100)}),{threshold:.15});
+document.querySelectorAll(".svc .card").forEach((c,i)=>{c.dataset.i=i;c.classList.add("rv");rv.observe(c)});
+// ETAPA 7: carrossel do topo.
+// [VIDEO] Coloque aqui o caminho do vídeo curto (MP4, ideal até 15 s e menos de 8 MB). Exemplo: const VIDEO='videos/apresentacao.mp4';
+// VIDEO_CAPA = imagem mostrada antes de dar play (opcional). Exemplo: 'imagens/video-capa.jpg'
+const VIDEO='',VIDEO_CAPA='';
+if(VIDEO)document.getElementById('vd').innerHTML=`<video src='${VIDEO}' poster='${VIDEO_CAPA}' controls muted playsinline preload='none'></video>`;
+const ht=document.getElementById('ht'),hd=document.getElementById('hd');
+[...ht.children].forEach(()=>hd.insertAdjacentHTML('beforeend','<i></i>'));
+const hm=()=>{const k=Math.round(ht.scrollLeft/ht.clientWidth);[...hd.children].forEach((d,i)=>d.classList.toggle('on',i==k));const v=ht.querySelector('video');if(v&&k!=1)v.pause()};
+ht.addEventListener('scroll',hm);hm();
+document.getElementById('hn').onclick=()=>ht.scrollBy({left:ht.clientWidth});
+document.getElementById('hp').onclick=()=>ht.scrollBy({left:-ht.clientWidth});
+// [EDITAR] ATENDENTES do botão flutuante: cada item = ["Nome","Função","número com 55+DDD"]. Nomes abaixo são PROVISÓRIOS; troque pelos reais.
+const ATEND=[["Atendente 1 (nome a confirmar)","Orçamentos e serviços",NUM],["Atendente 2 (nome a confirmar)","Dúvidas e suporte",NUM]];
+const wab=document.getElementById('wab'),wap=document.getElementById('wap'),wal=document.getElementById('wal');
+ATEND.forEach(a=>wal.insertAdjacentHTML('beforeend',`<a class='wi' target='_blank' rel='noopener' href='https://wa.me/${a[2]}?text=${encodeURIComponent('Olá! Gostaria de falar sobre um orçamento.')}'><span class='av'>${a[0].charAt(0)}</span><span><b>${a[0]}</b><small>${a[1]}</small></span></a>`));
+const wt=o=>{wap.hidden=!o;wab.setAttribute('aria-expanded',o)};
+wab.onclick=()=>wt(wap.hidden);document.getElementById('wax').onclick=()=>{wt(false);wab.focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!wap.hidden){wt(false);wab.focus()}});
+document.addEventListener('click',e=>{if(!wap.hidden&&!wap.contains(e.target)&&!wab.contains(e.target))wt(false)});
+const nav=document.getElementById("nav"),bg=document.getElementById("bg");
+bg.onclick=()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+nav.querySelectorAll("a").forEach(a=>a.onclick=()=>nav.classList.remove("open"));
+const links=[...nav.querySelectorAll("a")];
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"}).observe&&document.querySelectorAll("main section").forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")=="#"+s.id))}),{rootMargin:"-45% 0px -50% 0px"}).observe(s));
+document.getElementById("f").onsubmit=e=>{e.preventDefault();const n=nm.value.trim(),t=tl.value.replace(/\D/g,""),er=document.getElementById("er");
+if(n.length<3){er.textContent="Informe seu nome.";return}
+if(t.length<10||t.length>11){er.textContent="Informe o telefone com DDD.";return}
+er.textContent="";window.open(wa(`Olá! Sou ${n} (${tl.value}). Serviço: ${sv.value}. Urgência: ${document.getElementById('u').value}. ${ms.value}`),"_blank","noopener")};
+const nm=document.getElementById("n"),tl=document.getElementById("t"),sv=document.getElementById("s"),ms=document.getElementById("m");
+</script>
+</body>
+</html>
