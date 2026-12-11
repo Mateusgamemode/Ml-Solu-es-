@@ -1,0 +1,2 @@
+Coloque aqui o video curto (MP4, ate ~15 s e menos de 8 MB), por exemplo apresentacao.mp4.
+Depois, no index.html, procure por "const VIDEO" e preencha o caminho: 'videos/apresentacao.mp4'.
