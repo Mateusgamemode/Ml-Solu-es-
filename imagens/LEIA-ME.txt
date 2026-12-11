@@ -1,0 +1,4 @@
+Coloque aqui as fotos do site (JPG ou WebP, ate ~300 KB cada):
+hero.jpg, sobre.jpg, aquecedor-gas.jpg, aquecedor-passagem.jpg,
+aquecedor-solar.jpg, boiler.jpg, antes.jpg, depois.jpg, logo.png
+Depois ative cada uma no index.html procurando por [IMAGEM].
