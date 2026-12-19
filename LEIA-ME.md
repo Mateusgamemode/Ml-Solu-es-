@@ -1,7 +1,8 @@
 # Site ML Solucoes
 
 ## Estrutura
-- index.html  (o site inteiro: HTML + CSS + JavaScript)
+- index.html  (estrutura HTML e JavaScript do site)
+- styles.css  (estilos do site)
 - imagens/    (fotos; veja LEIA-ME.txt dentro da pasta)
 - videos/     (video do carrossel do topo)
 

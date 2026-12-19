@@ -1,4 +1,9 @@
-Coloque aqui as fotos do site (JPG ou WebP, ate ~300 KB cada):
-hero.jpg, sobre.jpg, aquecedor-gas.jpg, aquecedor-passagem.jpg,
-aquecedor-solar.jpg, boiler.jpg, antes.jpg, depois.jpg, logo.png
-Depois ative cada uma no index.html procurando por [IMAGEM].
+Imagens já conectadas ao site:
+- Técnico ajustando aquecedor na sala.png: imagem de fundo do topo.
+- Técnico Ajustando Tubulação de Cobre.png: seção Sobre.
+- Aquecedor Branco Moderno em Estúdio.png: produto aquecedor a gás.
+- Sistema solar de aquecimento de água.png: produto aquecedor solar.
+
+Os cartões de aquecedor de passagem e boiler continuam com ilustrações até que
+sejam adicionadas fotos específicas. Para a seção antes e depois, use somente
+fotos reais e autorizadas dos serviços realizados pela empresa.
