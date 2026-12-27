@@ -90,21 +90,17 @@ input:invalid:not(:placeholder-shown){border-color:#ff5d5d}
 .rv.in{opacity:1;transform:none;transition:opacity .5s var(--d,0ms),transform .5s var(--d,0ms)}
 /* Depoimentos no celular: vira carrossel horizontal com encaixe */
 @media(max-width:860px){.dep{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.dep .card{flex:0 0 82%;scroll-snap-align:start}}
-/* ETAPA 7: carrossel grande no topo (slide 1 = hero, slide 2 = vídeo, slide 3 = obras e reformas) */
+/* Carrossel de imagens no topo */
 .hc{position:relative}
-.ht{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}.ht::-webkit-scrollbar{display:none}
-.ht>*{flex:0 0 100%;scroll-snap-align:start;min-height:min(88vh,660px);padding-bottom:104px!important}
-.slide{position:relative;overflow:hidden;padding:76px 0 64px;background:linear-gradient(115deg,rgba(6,22,51,.95) 45%,rgba(11,34,80,.8)),#0b2250}
-.slide .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;z-index:1}
-.slide h2{font-size:clamp(30px,4.4vw,52px);font-weight:800;letter-spacing:-1px}.slide p{color:var(--mut);font-size:19px;max-width:46ch;margin:18px 0 28px}
-.vid{aspect-ratio:16/9;background:linear-gradient(160deg,#0f2d66,#0b2250);border:1px solid var(--line);display:grid;place-items:center;align-content:center;gap:10px;color:var(--mut);font-size:14px;overflow:hidden}
-.vid video{width:100%;height:100%;object-fit:cover;display:block}
-.s3::after{content:'';position:absolute;right:-6%;top:-20%;width:34%;height:150%;background:var(--or);transform:skewX(-14deg);opacity:.9}
-.s3 .wrap{grid-template-columns:1fr}
+.ht{position:relative;z-index:1;height:min(86vh,760px);min-height:460px;overflow:hidden}
+.hero-image{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s ease}
+.hero-image::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,23,42,.9),rgba(8,23,42,.72) 42%,rgba(8,23,42,.12)),linear-gradient(180deg,rgba(8,23,42,.08) 50%,rgba(8,23,42,.42))}
+.hero-image.is-active{opacity:1;visibility:visible}
+.hero-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.05);transition:transform 6s ease}
+.hero-image.is-active img{transform:scale(1)}
 .hct{position:absolute;left:0;right:0;bottom:22px;z-index:5;pointer-events:none}
 .hct .wrap{display:flex;justify-content:space-between;align-items:center}.hct .dots,.hct .arr{pointer-events:auto}
 .hct .arr{margin-right:72px}
-@media(max-width:860px){.slide .wrap{grid-template-columns:1fr}.s3::after{width:24%;opacity:.5}}
 /* ETAPA 8: identidade de projeto técnico (papel + planta + cobre), serviços em lista editorial, menos efeitos */
 :root{--paper:#ece7dc;--cu:#c9733a;--g:linear-gradient(rgba(130,170,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(130,170,255,.07) 1px,transparent 1px)}
 main,.prod{background-image:var(--g);background-size:32px 32px}
@@ -179,10 +175,10 @@ header nav a:hover,header nav a.on{background:rgba(255,255,255,.06);box-shadow:i
 .hero h1 span{margin-top:8px}
 .hero p:not(.eyebrow){max-width:56ch;margin:26px 0 34px;font-size:18px;line-height:1.75}
 .hero .cta{gap:12px}
-.hc .ht>*{min-height:min(86vh,760px)}
-.slide{background:radial-gradient(ellipse at 80% 45%,rgba(237,153,82,.08),transparent 34%),linear-gradient(120deg,#08172a,#102744)}
-.slide h2{max-width:720px;line-height:1.06;letter-spacing:-1.6px}
-.slide p{line-height:1.7}
+.hc>.hero{position:absolute;inset:0;z-index:4;display:flex;align-items:center;overflow:hidden;padding:0;background:none}
+.hc>.hero::after{display:none}
+.hc>.hero .wrap{display:block;width:100%}
+.hc>.hero .wrap>div{max-width:760px}
 section{padding:100px 0}
 .head{max-width:700px;margin-bottom:46px}
 .head h2{letter-spacing:-1.1px;line-height:1.1}
@@ -258,6 +254,7 @@ footer{border-top-color:rgba(169,184,201,.14)}
   section{padding:76px 0}
 }
 @media(max-width:540px){
+  .ht{height:min(78vh,620px);min-height:420px}
   .wrap{padding-inline:20px}
   .hero{padding-block:62px 52px}
   .hero .eyebrow{font-size:10px;letter-spacing:.12em}

@@ -7,3 +7,15 @@ Imagens já conectadas ao site:
 Os cartões de aquecedor de passagem e boiler continuam com ilustrações até que
 sejam adicionadas fotos específicas. Para a seção antes e depois, use somente
 fotos reais e autorizadas dos serviços realizados pela empresa.
+
+Fotos do carrossel, baixadas do Unsplash sob a Unsplash License:
+- carrossel-hidraulica.jpg: Timur Shakerzianov
+  https://unsplash.com/photos/a-man-working-on-a-pipe-in-a-cabinet-wzIjLL4KB-4
+- carrossel-aquecedor.jpg: Marian Florinel Condruz
+  https://unsplash.com/photos/person-holding-yellow-and-gray-hand-tool-C-oYJoIfgCs
+- carrossel-aquecedor-ambiente.jpg: De An Sun
+  https://unsplash.com/photos/utility-room-with-water-heater-M7PL7yDiif8
+- carrossel-radiador.jpg: e24
+  https://unsplash.com/photos/a-white-radiator-in-a-room-N6KVqGA44ZI
+
+Termos da licença: https://unsplash.com/license
